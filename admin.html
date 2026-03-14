@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN SCREEN -->
+<div id="loginBox">
+  <h2>🔐 Admin Login</h2>
+  <input type="password" id="adminPass" placeholder="Enter Password">
+  <button onclick="checkLogin()">Login</button>
+  <p id="errorMsg" style="color:red;"></p>
+</div>
+
+
+<div id="adminPanel" style="display:none;">
+
+  <div class="dashboard-header">
+    <h2>📊 Admin Dashboard</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+<button onclick="exportToExcel()" class="primary-btn" style="margin-bottom:15px;">
+  📥 Export Sales to Excel
+</button>
+
+  <!-- ===== SUMMARY CARDS ===== -->
+  <div class="dashboard-grid">
+
+    <div class="summary-card">
+      <h4>💰 Today</h4>
+      <p id="todaySales">0 KES</p>
+    </div>
+
+    <div class="summary-card">
+      <h4>📅 This Month</h4>
+      <p id="monthSales">0 KES</p>
+    </div>
+
+    <div class="summary-card">
+      <h4>🏦 All Time</h4>
+      <p id="allSales">0 KES</p>
+    </div>
+
+  </div>
+
+  <!-- ===== SALES CHART ===== -->
+  <div class="admin-section">
+    <h3>📈 Sales Overview</h3>
+    <canvas id="salesChart"></canvas>
+  </div>
+
+  <!-- ===== TOP ITEMS ===== -->
+  <div class="admin-section">
+    <h3>🏆 Top Selling Items</h3>
+    <div id="topItems"></div>
+  </div>
+
+  <!-- ===== ORDERS ===== -->
+  <div class="admin-section">
+    <h3>📦 Orders</h3>
+    <div id="orders"></div>
+  </div>
+
+  <!-- ===== MENU MANAGER ===== -->
+  <div class="admin-section">
+    <h3>🍽 Menu Management</h3>
+
+    <div class="menu-manager">
+
+      <div class="form-row">
+        <input type="text" id="itemName" placeholder="Item Name">
+        <input type="number" id="itemPrice" placeholder="Price">
+      </div>
+
+      <div class="form-row">
+        <input type="text" id="itemCategory" placeholder="Category">
+      </div>
+
+      <div class="form-row">
+        <input type="text" id="itemImageURL" placeholder="Image URL">
+      </div>
+
+      <button class="primary-btn" onclick="addMenuItem()">
+        Save Item
+      </button>
+
+      <hr>
+      <div id="menuList"></div>
+
+    </div>
+  </div>
+
+</div>
+
+
+
+  <!-- 🔥 FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script src="js/firebase.js"></script>
+<script src="js/admin.js"></script>
+
+
+</body>
+</html>
